@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ورود / ثبت‌نام</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- فونت‌آوسم برای آیکون‌ها -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+</head>
+<body>
+  <div class="container" id="container">
+
+    <!-- فرم ثبت‌نام -->
+    <div class="form-container sign-up-container">
+      <form action="#">
+        <h1>ایجاد حساب</h1>
+
+        <!-- آیکون‌های شبکه اجتماعی -->
+        <div class="social-icons">
+          <a href="#" class="social-btn google">
+            <i class="fab fa-google"></i>
+            <span class="label">گوگل</span>
+          </a>
+          <a href="#" class="social-btn facebook">
+            <i class="fab fa-facebook-f"></i>
+            <span class="label">فیسبوک</span>
+          </a>
+          <a href="#" class="social-btn github">
+            <i class="fab fa-github"></i>
+            <span class="label">گیت‌هاب</span>
+          </a>
+          <a href="#" class="social-btn linkedin">
+            <i class="fab fa-linkedin-in"></i>
+            <span class="label">لینکدین</span>
+          </a>
+        </div>
+
+        <span>یا با ایمیل خود ثبت‌نام کنید</span>
+        <input type="text" placeholder="نام کامل" />
+        <input type="email" placeholder="ایمیل" />
+        <input type="password" placeholder="رمز عبور" />
+        <button>ثبت‌نام</button>
+      </form>
+    </div>
+
+    <!-- فرم ورود -->
+    <div class="form-container sign-in-container">
+      <form action="#">
+        <h1>ورود</h1>
+
+        <!-- آیکون‌های شبکه اجتماعی -->
+        <div class="social-icons">
+          <a href="#" class="social-btn google">
+            <i class="fab fa-google"></i>
+            <span class="label">گوگل</span>
+          </a>
+          <a href="#" class="social-btn facebook">
+            <i class="fab fa-facebook-f"></i>
+            <span class="label">فیسبوک</span>
+          </a>
+          <a href="#" class="social-btn github">
+            <i class="fab fa-github"></i>
+            <span class="label">گیت‌هاب</span>
+          </a>
+          <a href="#" class="social-btn linkedin">
+            <i class="fab fa-linkedin-in"></i>
+            <span class="label">لینکدین</span>
+          </a>
+        </div>
+
+        <span>یا با ایمیل و رمز خود وارد شوید</span>
+        <input type="email" placeholder="ایمیل" />
+        <input type="password" placeholder="رمز عبور" />
+        <a href="#">رمز را فراموش کرده‌اید؟</a>
+        <button>ورود</button>
+      </form>
+    </div>
+
+    <!-- بخش سمت راست/چپ برای جابه‌جایی فرم‌ها -->
+    <div class="overlay-container">
+      <div class="overlay">
+        <div class="overlay-panel overlay-left">
+          <h1>خوش آمدید!</h1>
+          <p>برای استفاده از تمام امکانات سایت وارد شوید</p>
+          <button class="ghost" id="signIn">ورود</button>
+        </div>
+        <div class="overlay-panel overlay-right">
+          <h1>سلام دوست عزیز!</h1>
+          <p>برای شروع از امکانات سایت، یک حساب ایجاد کنید</p>
+          <button class="ghost" id="signUp">ثبت‌نام</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- اسکریپت تغییر حالت ورود/ثبت‌نام -->
+  <script>
+    const signUpButton = document.getElementById("signUp");
+    const signInButton = document.getElementById("signIn");
+    const container = document.getElementById("container");
+
+    // کلیک روی ثبت‌نام → پنل سمت راست فعال شود
+    signUpButton.addEventListener("click", () => {
+      container.classList.add("right-panel-active");
+    });
+
+    // کلیک روی ورود → پنل سمت راست غیرفعال شود
+    signInButton.addEventListener("click", () => {
+      container.classList.remove("right-panel-active");
+    });
+  </script>
+</body>
+</html>

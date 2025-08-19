@@ -1,0 +1,214 @@
+/* استایل کلی */
+* {
+  box-sizing: border-box;
+  font-family: "Vazirmatn", "Tahoma", sans-serif;
+}
+
+body {
+  background: linear-gradient(to left, #ece9e6, #ffffff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  direction: rtl;
+  height: 100vh;
+  margin: 0;
+}
+
+/* کانتینر اصلی */
+.container {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.25),
+              0 10px 10px rgba(0,0,0,0.22);
+  position: relative;
+  overflow: hidden;
+  width: 900px;
+  max-width: 100%;
+  min-height: 500px;
+  display: flex;
+  direction: rtl;
+}
+
+/* فرم‌ها */
+.form-container {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: all 0.6s ease-in-out;
+}
+
+.sign-in-container {
+  right: 0;
+  width: 50%;
+  z-index: 2;
+}
+
+.sign-up-container {
+  right: 0;
+  width: 50%;
+  opacity: 0;
+  z-index: 1;
+}
+
+/* فعال شدن پنل راست */
+.container.right-panel-active .sign-up-container {
+  transform: translateX(-100%);
+  opacity: 1;
+  z-index: 5;
+}
+.container.right-panel-active .sign-in-container {
+  transform: translateX(-100%);
+  opacity: 0;
+  z-index: 1;
+}
+
+form {
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding: 0 50px;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+}
+
+/* اینپوت‌ها */
+input {
+  background-color: #eee;
+  border: none;
+  padding: 12px 15px;
+  margin: 8px 0;
+  width: 100%;
+  border-radius: 5px;
+  text-align: right;
+}
+
+/* دکمه‌ها */
+button {
+  border-radius: 5px;
+  border: none;
+  padding: 12px 45px;
+  background-color: teal;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+button.ghost {
+  background-color: transparent;
+  border: 1px solid #fff;
+}
+
+/* ========================= */
+/* آیکون‌های شبکه اجتماعی */
+/* ========================= */
+
+.social-icons {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* دکمه گرد آیکون‌ها */
+.social-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  width: 42px; /* حالت پیش‌فرض: فقط آیکون */
+  padding: 0 12px;
+  border-radius: 9999px;
+  background: #f1f1f1;
+  color: #444;
+  text-decoration: none;
+  overflow: hidden;
+  transition: width 0.3s ease, background 0.3s ease, color 0.2s ease;
+  direction: rtl;
+}
+
+/* آیکون */
+.social-btn i {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* متن برچسب (مخفی در حالت عادی) */
+.social-btn .label {
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.2s ease 0.05s, transform 0.3s ease;
+  font-size: 14px;
+}
+
+/* هاور: دکمه باز می‌شود + رنگ برند */
+.social-btn:hover {
+  width: 128px;
+  color: #fff;
+}
+.social-btn:hover .label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* رنگ برندها */
+.social-btn.google:hover   { background: #db4437; }
+.social-btn.facebook:hover { background: #1877f2; }
+.social-btn.github:hover   { background: #24292f; }
+.social-btn.linkedin:hover { background: #0a66c2; }
+
+/* ========================= */
+/* بخش overlay برای تغییر فرم */
+/* ========================= */
+
+.overlay-container {
+  position: absolute;
+  top: 0;
+  right: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.6s ease-in-out;
+  z-index: 100;
+}
+.container.right-panel-active .overlay-container {
+  transform: translateX(100%);
+}
+
+.overlay {
+  background: linear-gradient(to left, #4facfe, #00f2fe);
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: white;
+  position: relative;
+  right: -100%;
+  height: 100%;
+  width: 200%;
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+.container.right-panel-active .overlay {
+  transform: translateX(-50%);
+}
+
+.overlay-panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 40px;
+  text-align: center;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  transition: transform 0.6s ease-in-out;
+}
+.overlay-left { transform: translateX(20%); }
+.container.right-panel-active .overlay-left { transform: translateX(0); }
+.overlay-right { left: 0; transform: translateX(0); }
+.container.right-panel-active .overlay-right { transform: translateX(-20%); }
